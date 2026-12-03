@@ -33,7 +33,9 @@
     "sequential-thinking",
     "ui-styling",
     "fivem-nui",
-    "nui-reverse-engineering"
+    "nui-reverse-engineering",
+    "nui-qa",
+    "fivem-asset-pipeline"
   ],
   "profiles": {
     "claude-code": {

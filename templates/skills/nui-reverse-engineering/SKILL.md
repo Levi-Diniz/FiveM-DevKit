@@ -88,6 +88,7 @@ Verifique:
 ### 8. Registro
 - Crie a nota `concepts/<resource>-nui.md` no Second Brain: invariantes (índices, o que é código e o que é posição), contratos, ciclo de vida, onde fica o front e como fazer o deploy. Atualize o `INDEX.md`.
 - Remova a linha do `AGENT_BOARD.md` e escreva o handoff, deixando o **teste in-game** como pendente.
+- Para o teste de comportamento, use a skill `nui-qa` (escopo e orçamento fixos, nada de clicar tudo).
 
 ---
 
