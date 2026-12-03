@@ -64,7 +64,8 @@
         }
       ],
       "include-component-in-tag": false,
-      "include-v-in-tag": true
+      "include-v-in-tag": true,
+      "release-as": "1.8.0"
     }
   }
 }
