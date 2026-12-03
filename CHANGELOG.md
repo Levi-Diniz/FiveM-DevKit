@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.8.0-beta.8](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.7.0-beta.8...v1.8.0-beta.8) (2026-12-03)
+
+
+### 🚀 Features
+
+* **skills:** add nui-qa and fivem-asset-pipeline skills ([fd64d38](https://github.com/Levi-Diniz/FiveM-DevKit/commit/fd64d38075791d4e277c009fc07b390f8e41ef89))
+* **skills:** add nui-reverse-engineering skill ([1d1b3a1](https://github.com/Levi-Diniz/FiveM-DevKit/commit/1d1b3a12fda15a75a1d2ddc39d9c2017b54448d1))
+
+
+### 👷 CI/CD
+
+* **release:** publish stable releases to npm latest ([10eff74](https://github.com/Levi-Diniz/FiveM-DevKit/commit/10eff742d6167cbb0b9ffb4d35e97d74647b4506))
+
 ## [1.7.0-beta.8](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.7.0-beta.7...v1.7.0-beta.8) (2026-10-15)
 
 
