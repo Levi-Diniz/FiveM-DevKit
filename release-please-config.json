@@ -6,9 +6,6 @@
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true,
       "draft": false,
-      "prerelease": true,
-      "prerelease-type": "beta",
-      "versioning": "prerelease",
       "changelog-sections": [
         {
           "type": "feat",
