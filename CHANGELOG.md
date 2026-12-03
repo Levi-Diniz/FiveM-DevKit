@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.8.0-beta.8...v1.8.0) (2026-12-03)
+
+
+### 🏠 Chores
+
+* **release:** force stable 1.8.0 ([6b9fedf](https://github.com/Levi-Diniz/FiveM-DevKit/commit/6b9fedffd0d8f7805dfff4ffff24d4e53bfbb05c))
+
 ## [1.8.0-beta.8](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.7.0-beta.8...v1.8.0-beta.8) (2026-12-03)
 
 
