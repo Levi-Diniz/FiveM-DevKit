@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.8.0...v1.8.0) (2026-12-05)
+
+
+### 🚀 Features
+
+* **skills:** add discord-changelog skill ([08c6556](https://github.com/Levi-Diniz/FiveM-DevKit/commit/08c65564508ccd730feee5894de0247221ddaaea))
+
 ## [1.8.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.8.0-beta.8...v1.8.0) (2026-12-03)
 
 
