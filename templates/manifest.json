@@ -35,7 +35,8 @@
     "fivem-nui",
     "nui-reverse-engineering",
     "nui-qa",
-    "fivem-asset-pipeline"
+    "fivem-asset-pipeline",
+    "discord-changelog"
   ],
   "profiles": {
     "claude-code": {
