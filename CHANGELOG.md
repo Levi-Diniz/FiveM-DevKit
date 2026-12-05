@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.9.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.8.0...v1.9.0) (2026-12-05)
+
+
+### 🚀 Features
+
+* **skills:** add discord-changelog skill ([08c6556](https://github.com/Levi-Diniz/FiveM-DevKit/commit/08c65564508ccd730feee5894de0247221ddaaea))
+
+
+### 🏠 Chores
+
+* **master:** release 1.8.0 ([e62c5d8](https://github.com/Levi-Diniz/FiveM-DevKit/commit/e62c5d8410cf954913f0a2d2d46c8682c785e2e3))
+* **master:** release 1.8.0 ([2e41448](https://github.com/Levi-Diniz/FiveM-DevKit/commit/2e41448dd1d4cc046463d5f23bd07bc750f57425))
+* **release:** remove forced release-as 1.8.0 ([ac3e232](https://github.com/Levi-Diniz/FiveM-DevKit/commit/ac3e232962149aec629791551f2fef71c53c0528))
+
 ## [1.8.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.8.0-beta.8...v1.8.0) (2026-12-03)
 
 
