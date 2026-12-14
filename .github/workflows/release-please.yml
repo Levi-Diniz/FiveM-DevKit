@@ -25,8 +25,8 @@ jobs:
     name: Release Please
     runs-on: ubuntu-latest
     outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
+      release_created: ${{ steps.release.outputs.release_created == 'true' || steps.auto_release.outputs.release_created == 'true' }}
+      tag_name: ${{ steps.auto_release.outputs.tag_name || steps.release.outputs.tag_name }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,27 +41,37 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
+      - name: Merge release PR
+        id: merge
+        if: steps.release.outputs.prs_created == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ fromJSON(steps.release.outputs.pr).number }}
+        run: gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --merge
+
+      # O merge feito com GITHUB_TOKEN não dispara outro workflow,
+      # então a tag e a release são criadas aqui mesmo.
+      - name: Create release
+        id: auto_release
+        if: steps.merge.outcome == 'success'
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
       - name: Summary
-        if: steps.release.outputs.release_created == 'true'
+        if: steps.release.outputs.release_created == 'true' || steps.auto_release.outputs.release_created == 'true'
         run: |
           echo "## 🚀 Release Created" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "| Property | Value |" >> $GITHUB_STEP_SUMMARY
           echo "|----------|-------|" >> $GITHUB_STEP_SUMMARY
-          echo "| Tag | \`${{ steps.release.outputs.tag_name }}\` |" >> $GITHUB_STEP_SUMMARY
-          echo "| Version | \`${{ steps.release.outputs.version }}\` |" >> $GITHUB_STEP_SUMMARY
-          echo "| SHA | \`${{ steps.release.outputs.sha }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| Tag | \`${{ steps.auto_release.outputs.tag_name || steps.release.outputs.tag_name }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| Version | \`${{ steps.auto_release.outputs.version || steps.release.outputs.version }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| SHA | \`${{ steps.auto_release.outputs.sha || steps.release.outputs.sha }}\` |" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "📦 **npm publish will be triggered automatically.**" >> $GITHUB_STEP_SUMMARY
-
-      - name: PR Summary
-        if: steps.release.outputs.pr != ''
-        run: |
-          echo "## 📋 Release PR Updated" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "A release PR has been created or updated." >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Merge the PR to create a new release." >> $GITHUB_STEP_SUMMARY
 
   publish:
     name: Publish to npm
