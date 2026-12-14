@@ -1,9 +1,21 @@
 ---
 name: fivem-asset-pipeline
-description: Pipeline for custom GTA V / FiveM 3D assets (props, static meshes, MLO interiors, collisions, maps) using Blender with the Sollumz addon and CodeWalker, ending in a streamable resource (stream/ folder, fxmanifest, _manifest.ymf). Use when the user mentions Sollumz, YDR, YDD, YFT, YBN, YTYP, YMAP, YTD, MLO, custom props or maps, streaming assets, or an asset that is invisible, black, without collision or not loading in game.
+description: Pipeline for custom GTA V / FiveM 3D assets (props, static meshes, MLO interiors, collisions, maps, ped clothing and backpacks) using Blender with the Sollumz addon and CodeWalker, ending in a streamable resource (stream/ folder, fxmanifest, _manifest.ymf). Use when the user wants to create or model a 3D item, clothing piece or accessory (roupa, mochila, colete, capacete, acessório, modelo 3D, addon clothing, ped component, drawable), or mentions Sollumz, Blender, CodeWalker, YDR, YDD, YFT, YBN, YTYP, YMAP, YTD, MLO, custom props or maps, streaming assets, or an asset that is invisible, black, without collision or not loading in game.
 ---
 
 # Pipeline de assets FiveM (Blender + Sollumz)
+
+## Comece aqui (economia de tokens)
+Leia **só** o arquivo do caso. Os scripts em `scripts/` já resolvem o fluxo: execute-os, não os reescreva nem os leia inteiros (o cabeçalho de cada um documenta o uso).
+
+| Tarefa | Leia |
+|---|---|
+| Criar roupa, mochila, colete ou outro componente de ped | [references/ped-clothing.md](references/ped-clothing.md) |
+| Modelar, texturizar ou conferir geometria no Blender | [references/blender.md](references/blender.md) |
+| Algo falhou, ficou invisível ou estranho | [references/gotchas.md](references/gotchas.md) |
+| Prop estático, colisão, mapa, MLO | este arquivo, abaixo |
+
+Caminhos de Blender, CodeWalker e GTA V são da máquina: procure em `brain-*/project/stack.md` do projeto antes de perguntar; ao descobrir um novo, grave lá.
 
 Base: documentação oficial do Sollumz (docs.sollumz.org, versão 2.9). Itens marcados **(convenção FiveM)** não estão na doc do Sollumz e vêm da prática de streaming no FiveM; confirme na versão do servidor.
 
@@ -34,8 +46,8 @@ Base: documentação oficial do Sollumz (docs.sollumz.org, versão 2.9). Itens m
 5. **Texturas:** `.dds` (PNG/BMP não funcionam), **potência de 2**, com mipmaps, DXT1 para modelos. Recomendado até 2048. Use "Set all Materials Embedded" para embutir no ydr e evitar ytd separado.
 6. **Vertex paint:** sem ele o prop fica preto ou brilhando. Verde para interior (MLO), vermelho para exterior.
 7. **Colisão:** crie BoundComposite/BoundGeometryBVH e aplique o Flag Preset **"General (default)"** no BoundGeometryBVH; sem isso a colisão não funciona. Em ybn separado, o poly mesh precisa estar em coordenadas de mundo.
-8. **Exportar:** File > Export > Codewalker XML. Opções úteis: "Export with ytyp", "Limit to Selected". Objetos precisam estar **visíveis** para exportar.
-9. **CodeWalker:** converter XML em binário, montar o YMAP, gerar `_manifest.ymf`.
+8. **Exportar:** `bpy.ops.sollumz.export_assets`. O Sollumz 2.9 grava binário (NATIVE) direto, além de CWXML; escolha a geração (GEN8 = legacy, GEN9 = enhanced). Versões antigas só geram XML. Opções úteis: "Export with ytyp", "Limit to Selected". Objetos precisam estar **visíveis**.
+9. **CodeWalker:** converter o que saiu só em XML, montar o YMAP, gerar `_manifest.ymf`.
 10. **Resource:** colocar os arquivos na pasta `stream/`.
 
 ## Resource FiveM (convenção FiveM)
