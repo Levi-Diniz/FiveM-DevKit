@@ -1,6 +1,6 @@
 {
   "name": "fivem-devkit-cli",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "description": "CLI toolkit for FiveM development with AI assistance",
   "type": "module",
   "exports": {
