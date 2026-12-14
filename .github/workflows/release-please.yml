@@ -9,6 +9,11 @@ on:
     branches:
       - master
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Tag já criada para (re)publicar no npm, ex: v1.10.0"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -61,9 +66,8 @@ jobs:
   publish:
     name: Publish to npm
     needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
+    if: needs.release-please.outputs.release_created == 'true' || inputs.tag_name != ''
     uses: ./.github/workflows/publish.yml
     with:
-      tag_name: ${{ needs.release-please.outputs.tag_name }}
+      tag_name: ${{ inputs.tag_name || needs.release-please.outputs.tag_name }}
       prerelease: false
-    secrets: inherit
