@@ -13,7 +13,7 @@ Nunca use `--factory-startup` (desliga o Sollumz). Render longo via MCP estoura 
 Frente = **-Y**, costas = **+Y**, cima = +Z, origem na pelve. Referência: costas em y≈+0.15, peito em y≈-0.12, ombros em z≈0.55, clavículas em z≈0.50.
 
 ## Modelagem realista
-- Primeiro protótipo com blocos lisos sai com cara de brinquedo. Para tecido: simulação de cloth com pressão e costuras presas, mais texturas fotográficas PBR CC0 (ambientCG). Desgaste em excesso parece camuflagem.
+- Primeiro protótipo com blocos lisos sai com cara de brinquedo. Para tecido: simulação de cloth com costuras presas e pouca pressão (muita deixa a peça "fofa"). Texturas PBR CC0 (ambientCG) servem de base tratada, nunca foto crua: veja a direção de arte em [optimization.md](optimization.md). Desgaste em excesso parece camuflagem.
 - Fivelas, ilhós e costuras: posicione por **raycast na superfície já gerada**, nunca por coordenada chutada (senão flutuam ou somem dentro do volume inflado).
 - Modele a peça com as alças separadas do corpo e nomeadas por prefixo: no encaixe no ped elas são descartadas e refeitas.
 - Varie cor trocando materiais de mesmo nome entre arquivos `.blend` (o `bake.py` usa isso).
@@ -25,4 +25,4 @@ Frente = **-Y**, costas = **+Y**, cima = +Z, origem na pelve. Referência: costa
 4. Use `BVHTree.FromObject(obj, depsgraph)` para raycast nas peças do ped.
 
 ## Orçamento
-Componente: ~14k tris (LOD alto), 50% e 20% nos demais. Texturas 2048 DXT1 com mips. Partes minúsculas (dentes de zíper, pregas) ficam só no normal map.
+Componente: High 2.000–5.000 tris (máximo 8.000), Med até 2.500, Low até 800; Diffuse 512 ou 1024, Normal 512. Detalhes em [optimization.md](optimization.md). Partes minúsculas (dentes de zíper, pregas) ficam só no normal map.

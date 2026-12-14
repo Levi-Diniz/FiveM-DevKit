@@ -1,9 +1,12 @@
 """Write ymt XML, shop meta and ytd XMLs for a one-drawable addon ped component.
 
-python gen_clothing_meta.py <out_dir> --dlc my_pack --component 5 --textures 3 [--ped mp_m_freemode_01] [--prop-mask 65]
+python gen_clothing_meta.py <out_dir> --dlc my_pack --component 5 --textures 3 --tex-dir <dds_dir>
+                             [--ped mp_m_freemode_01] [--prop-mask 65]
+Size, mips and format of each ytd come from the DDS header written by textures.py.
 """
 import argparse
 import os
+import struct
 
 NAMES = ["head", "berd", "hair", "uppr", "lowr", "hand", "feet", "teef", "accs", "task", "decl", "jbib"]
 
@@ -14,7 +17,7 @@ parser.add_argument("--component", type=int, required=True)
 parser.add_argument("--textures", type=int, default=1)
 parser.add_argument("--ped", default="mp_m_freemode_01")
 parser.add_argument("--prop-mask", type=int, default=65, help="copy from a vanilla _u/_uni drawable of the same component")
-parser.add_argument("--size", type=int, default=2048)
+parser.add_argument("--tex-dir", required=True, help="folder with the .dds from textures.py")
 args = parser.parse_args()
 
 dlc = args.dlc.lower()
@@ -90,16 +93,21 @@ write(f"{full}.meta", f'''<ShopPedApparel>
 ''')
 for index in range(args.textures):
     name = f"{component}_diff_000_{chr(ord('a') + index)}_uni"
+    with open(os.path.join(args.tex_dir, f"{name}.dds"), "rb") as handle:
+        head = handle.read(128)
+    height, width = struct.unpack_from("<2I", head, 12)
+    mips = struct.unpack_from("<I", head, 28)[0]
+    fmt = head[84:88].decode("ascii")
     write(f"{name}.ytd.xml", f'''<TextureDictionary>
  <Item>
   <Name>{name}</Name>
   <Unk32 value="0" />
   <Usage>UNKNOWN</Usage>
   <ExtraFlags value="0" />
-  <Width value="{args.size}" />
-  <Height value="{args.size}" />
-  <MipLevels value="{args.size.bit_length() - 2}" />
-  <Format>D3DFMT_DXT1</Format>
+  <Width value="{width}" />
+  <Height value="{height}" />
+  <MipLevels value="{mips}" />
+  <Format>D3DFMT_{fmt}</Format>
   <FileName>{name}.dds</FileName>
  </Item>
 </TextureDictionary>

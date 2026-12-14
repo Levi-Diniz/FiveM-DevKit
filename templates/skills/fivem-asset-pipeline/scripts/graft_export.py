@@ -5,6 +5,8 @@ blender -b fit.blend --python graft_export.py -- <out_dir> <tex_dir> --template 
 --template      vanilla drawable dictionary object whose hierarchy is reused (same component)
 --weights-from  drawable dictionary whose mesh donates skin weights
 --rigid-behind  vertices with y >= value (behind the back) follow only Spine2/Spine3, blended by z
+LODs: Med = 50% of High up to 2500 tris, Low = 20% up to 800. LOD distances stay as in the template:
+vanilla ped drawables use 9998 on all four.
 """
 import argparse
 import os
@@ -112,6 +114,8 @@ mesh.uv_layers.new(name="UVMap 1")
 
 material = create_shader("ped.sps")
 material.name = "ped_component"
+# matte cloth and leather: vanilla backpack value (ped.sps defaults to 1.0)
+material.node_tree.nodes["specularIntensityMult"].outputs[0].default_value = 0.125
 suffix = f"{args.component}_{{}}_{args.drawable}"
 samplers = {"DiffuseSampler": (f"{suffix.format('diff')}_a_uni", False),
             "BumpSampler": (suffix.format("normal"), True),
@@ -146,9 +150,19 @@ def decimated(ratio):
     return result
 
 
+def triangles(data):
+    return sum(len(p.vertices) - 2 for p in data.polygons)
+
+
+high_tris = triangles(model.data)
 convert_obj_to_model(model)
-model.sz_lods.get_lod(LODLevel.MEDIUM).mesh = decimated(0.5)
-model.sz_lods.get_lod(LODLevel.LOW).mesh = decimated(0.2)
+medium = decimated(min(0.5, 2500 / high_tris))
+low = decimated(min(0.2, 800 / high_tris))
+model.sz_lods.get_lod(LODLevel.MEDIUM).mesh = medium
+model.sz_lods.get_lod(LODLevel.LOW).mesh = low
+print("LOD TRIS high", high_tris, "med", triangles(medium), "low", triangles(low))
+if high_tris > 8000:
+    print("WARN High LOD above the 8000 tris limit")
 model.sz_lods.get_lod(LODLevel.VERYLOW).mesh = None
 model.sz_lods.active_lod_level = LODLevel.HIGH
 dictionary.name = f"{args.component}_export"

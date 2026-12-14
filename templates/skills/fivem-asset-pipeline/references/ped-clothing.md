@@ -1,6 +1,6 @@
 # Componente de ped addon (roupa, mochila)
 
-Fluxo validado em jogo (build 3407, legacy) com uma mochila no componente 5, `mp_m_freemode_01`. Outros componentes e o ped feminino seguem a mesma receita, mas não foram testados.
+Fluxo validado em jogo (build 3407, legacy) com uma mochila no componente 5, `mp_m_freemode_01`, ainda com 14 mil tris e textura 2048. O orçamento atual ([optimization.md](optimization.md)) só foi testado offline: confira as alças em jogo. Outros componentes e o ped feminino seguem a mesma receita, mas não foram testados.
 
 `S` = pasta `scripts/` desta skill. `B` = executável do Blender. Trabalhe em uma pasta fora do resource (ex.: `tools/<peça>/`, ignorada pelo git).
 
@@ -26,21 +26,23 @@ powershell -File $S/cw_extract.ps1 -GtaPath <gta> -CodeWalker <cw> -Out gta -Key
 2. **Modelar e encaixar** em cima de `fit.blend` ([blender.md](blender.md)). Deixe as partes numa coleção própria (ex.: `Mochila`). Confira com `vista.py` (`side,front,q,q2`) antes de seguir.
 
 ```bash
-# 3. Malha de jogo (~14k tris) e bake
-"$B" -b fit_parts.blend --python $S/lowpoly.py -- lp.blend --collection Mochila --tris 14000
-"$B" -b lp.blend --python $S/bake.py -- out n1 d1 d2 d3 --variant 2=v2.blend --variant 3=v3.blend
-python $S/textures.py out hand --count 3
+# 3. Malha de jogo (5 mil tris) e bake
+"$B" -b fit_parts.blend --python $S/lowpoly.py -- lp.blend --collection Mochila --tris 5000
+"$B" -b lp.blend --python $S/bake.py -- out n1 ao d1 d2 d3 --variant 2=v2.blend --variant 3=v3.blend
+python $S/textures.py out hand --count 3            # --size 1024 se precisar
 
 # 4. Pele, material, LODs e export GEN8
 "$B" -b lp.blend --python $S/graft_export.py -- out/export out --template hand_001_u \
   --weights-from jbib_000_u --component hand --rigid-behind <y_das_costas>
 
 # 5. Metadados e binários
-python $S/gen_clothing_meta.py out/meta --dlc <pacote> --component 5 --textures 3
+python $S/gen_clothing_meta.py out/meta --dlc <pacote> --component 5 --textures 3 --tex-dir out
 powershell -File $S/cw_build.ps1 -CodeWalker <cw> -Meta out/meta -Textures out -Ydd out/export/hand_export.ydd -Out stream
 ```
 
-6. **Conferir offline:** copie o ydd exportado para a pasta `gta/` com outro nome, importe sobre `fit.blend` e renderize. Textura e pele precisam aparecer no lugar.
+6. **Conferir offline:** copie o ydd exportado para a pasta `gta/` com outro nome, importe sobre `fit.blend` e renderize. Textura e pele precisam aparecer no lugar. Confira também a saída: tris por LOD (`graft_export.py`) e peso por variante (`cw_build.ps1`).
+
+O `powershell -File` exige scripts liberados na máquina; se o Windows bloquear, pergunte ao usuário antes de usar `-ExecutionPolicy Bypass`.
 
 ## Resource
 

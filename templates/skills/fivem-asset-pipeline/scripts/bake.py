@@ -1,7 +1,9 @@
-"""Bake the high-poly collection onto LP: normal.png and diff_<n>.png per color variant.
+"""Bake the high-poly collection onto LP: normal.png, ao.png and diff_<n>.png per color variant.
 
-blender -b lowpoly.blend --python bake.py -- <out_dir> n1 d1 [d2 d3] [--variant 2=militar.blend] [--hide 2=Prefix,Prefix]
-Jobs: n<variant> = normal, d<variant> = diffuse. A variant blend only donates materials with the same names.
+blender -b lowpoly.blend --python bake.py -- <out_dir> n1 ao d1 [d2 d3] [--variant 2=militar.blend] [--hide 2=Prefix,Prefix]
+Jobs: n<variant> = normal, d<variant> = diffuse, ao = ambient occlusion (textures.py blends it into the diffuse).
+A variant blend only donates materials with the same names. Only LP and the collection are rendered,
+so the ped body does not darken the back of the item. Bake large; textures.py downsizes.
 """
 import argparse
 import os
@@ -16,6 +18,7 @@ parser.add_argument("--collection", default="Mochila")
 parser.add_argument("--size", type=int, default=2048)
 parser.add_argument("--variant", action="append", default=[])
 parser.add_argument("--hide", action="append", default=[])
+parser.add_argument("--ao-distance", type=float, default=0.05, help="meters")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 out = os.path.join(os.path.abspath(args.out), "")
@@ -29,9 +32,14 @@ bake = scene.render.bake
 bake.use_selected_to_active = True
 bake.cage_extrusion = 0.012
 bake.max_ray_distance = 0.04
-bake.margin = 12
+bake.margin = max(16, args.size // 64)  # still 8 px after downsizing to 512
 lp = bpy.data.objects["LP"]
 high = [o for o in bpy.data.collections[args.collection].objects if o.type == "MESH"]
+for o in scene.objects:
+    o.hide_render = o is not lp and o not in high
+if scene.world is None:
+    scene.world = bpy.data.worlds.new("bake")
+scene.world.light_settings.distance = args.ao_distance
 
 
 def target(name, non_color):
@@ -60,7 +68,7 @@ def apply_variant(key):
 
 
 for job in args.jobs:
-    kind, key = job[0], job[1:]
+    kind, key = ("ao", "") if job == "ao" else (job[0], job[1:])
     apply_variant(key)
     bpy.ops.object.select_all(action="DESELECT")
     for o in high:
@@ -69,7 +77,13 @@ for job in args.jobs:
             o.select_set(True)
     lp.select_set(True)
     bpy.context.view_layer.objects.active = lp
-    if kind == "n":
+    # LP sits on top of the high poly: keep it out of the AO rays
+    lp.visible_diffuse = lp.visible_shadow = kind != "ao"
+    scene.cycles.samples = 64 if kind == "ao" else 8
+    if kind == "ao":
+        image = target("ao", True)
+        bpy.ops.object.bake(type="AO")
+    elif kind == "n":
         image = target("normal", True)
         bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT")
     else:

@@ -1,6 +1,9 @@
 """Join a high-poly collection into one decimated, UV-unwrapped game mesh named LP.
 
-blender -b high.blend --python lowpoly.py -- <out.blend> [--collection Name] [--tris 14000] [--skip Prefix ...]
+blender -b high.blend --python lowpoly.py -- <out.blend> [--collection Name] [--tris 5000] [--tex-size 512] [--skip Prefix ...]
+--tris      High LOD budget: 2000-5000, never above 8000 (references/optimization.md)
+--tex-size  final diffuse size, sets the UV padding so mips do not bleed
+--skip      name prefixes of hidden or tiny parts that stay out of the game mesh (bake keeps their detail)
 """
 import argparse
 import os
@@ -12,7 +15,8 @@ import bpy
 parser = argparse.ArgumentParser()
 parser.add_argument("out")
 parser.add_argument("--collection", default="Mochila")
-parser.add_argument("--tris", type=int, default=14000)
+parser.add_argument("--tris", type=int, default=5000)
+parser.add_argument("--tex-size", type=int, default=512)
 parser.add_argument("--skip", nargs="*", default=[], help="name prefixes of tiny parts left to the normal map")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
@@ -42,7 +46,10 @@ dec = lp.modifiers.new("dec", "DECIMATE")
 dec.ratio = min(1.0, args.tris / before)
 dec.use_collapse_triangulate = True
 bpy.ops.object.modifier_apply(modifier="dec")
-print("TRIS", before, "->", len(lp.data.polygons))
+after = sum(len(p.vertices) - 2 for p in lp.data.polygons)
+print("TRIS", before, "->", after)
+if after > 8000:
+    print("WARN above the 8000 tris limit")
 while lp.material_slots:
     lp.active_material_index = 0
     bpy.ops.object.material_slot_remove()
@@ -52,6 +59,6 @@ lp.data.uv_layers.new(name="UVMap 0")
 bpy.ops.object.mode_set(mode="EDIT")
 bpy.ops.mesh.select_all(action="SELECT")
 bpy.ops.uv.smart_project(angle_limit=1.4, island_margin=0.002, area_weight=0.0, scale_to_bounds=True)
-bpy.ops.uv.pack_islands(rotate=True, margin=0.002)
+bpy.ops.uv.pack_islands(rotate=True, margin_method="FRACTION", margin=4 / args.tex_size)
 bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(args.out))
