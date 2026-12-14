@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.10.1...v1.11.0) (2026-12-14)
+
+
+### 🚀 Features
+
+* **skills:** set game-ready asset budgets ([a6c5bc3](https://github.com/Levi-Diniz/FiveM-DevKit/commit/a6c5bc30236a138e7bd45f6289085a2ca299e56f))
+
 ## [1.10.1](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.10.0...v1.10.1) (2026-12-14)
 
 
