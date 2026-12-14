@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.9.0...v1.10.0) (2026-12-14)
+
+
+### 🚀 Features
+
+* **skills:** add ped clothing asset pipeline ([48d1643](https://github.com/Levi-Diniz/FiveM-DevKit/commit/48d1643644f55f6876cf316269a0e9fd960d7807))
+
 ## [1.9.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.8.0...v1.9.0) (2026-12-05)
 
 
