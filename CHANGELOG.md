@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.10.1](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.10.0...v1.10.1) (2026-12-14)
+
+
+### 👷 CI/CD
+
+* **release:** merge the release PR and publish automatically ([f107a57](https://github.com/Levi-Diniz/FiveM-DevKit/commit/f107a57c8e0cdb6cec475a35a3510f4c6e19a4fd))
+* **release:** publish to npm with trusted publishing ([3642be1](https://github.com/Levi-Diniz/FiveM-DevKit/commit/3642be1b08f66d3d4966006b6483b59c0bd50338))
+
 ## [1.10.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.9.0...v1.10.0) (2026-12-14)
 
 
