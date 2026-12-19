@@ -15,6 +15,7 @@ Leia **só** o arquivo do caso. Os scripts em `scripts/` já resolvem o fluxo: e
 | Orçamento (tris, LOD, textura, peso, colisão) e direção de arte: **leia antes de criar qualquer item** | [references/optimization.md](references/optimization.md) |
 | Algo falhou, ficou invisível ou estranho | [references/gotchas.md](references/gotchas.md) |
 | Prop estático, colisão, mapa, MLO | este arquivo, abaixo |
+| Animação própria (`.ycd`) | skill `fivem-custom-animation` |
 
 Caminhos de Blender, CodeWalker e GTA V são da máquina: procure em `brain-*/project/stack.md` do projeto antes de perguntar; ao descobrir um novo, grave lá.
 
@@ -36,7 +37,7 @@ Base: documentação oficial do Sollumz (docs.sollumz.org, versão 2.9). Itens m
 | `.ytyp` | definição de arquétipos | Base, Time, MLO |
 | `.ymap` | posicionamento de entidades | containers, car generators, grass, occluders |
 | `.ytd` | dicionário de texturas | HD usa sufixo `+hi` |
-| `.ycd` | animações | **não suportado** pelo Sollumz (TODO) |
+| `.ycd` | animações | skill `fivem-custom-animation` (o Sollumz 2.9.1 exporta `.ycd.xml`, mas a rotação animada sai errada no jogo) |
 
 ## Fluxo de um prop estático
 

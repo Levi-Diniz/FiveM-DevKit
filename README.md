@@ -496,6 +496,7 @@ your-project/
 | `nui-reverse-engineering` | Rebuild a FiveM NUI from its built/minified bundle (Vue or React) into an editable React project, with extraction scripts for code, icons and data |
 | `nui-qa` | Verify a NUI (callbacks, screens, keys) with a fixed scope and time budget, prioritized by risk, instead of testing every button |
 | `fivem-asset-pipeline` | Custom GTA V/FiveM assets with Blender + Sollumz + CodeWalker: ped clothing and backpacks (ready-to-run scripts), static props, YDR/YBN/YTYP/YMAP/YTD and MLO |
+| `fivem-custom-animation` | Custom GTA V/FiveM animations (`.ycd`) posed by code in Blender and written in the format of the original game animations: walk cycles, idles, transitions, upper-body carry, with conversion and round-trip scripts |
 | `discord-changelog` | Short pt-BR changelog for Discord, one line per change with a type tag (NOVO, CORREÇÃO, AJUSTE...), copied to the clipboard |
 
 ## 🛠️ Development
