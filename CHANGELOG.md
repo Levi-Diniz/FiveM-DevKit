@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.11.0...v1.12.0) (2026-12-19)
+
+
+### 🚀 Features
+
+* **skills:** add custom animation skill ([43ad5da](https://github.com/Levi-Diniz/FiveM-DevKit/commit/43ad5dad2efeabc58809da1488b2a80ba61c1c0d))
+
 ## [1.11.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.10.1...v1.11.0) (2026-12-14)
 
 
