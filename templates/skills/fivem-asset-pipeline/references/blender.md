@@ -25,4 +25,4 @@ Frente = **-Y**, costas = **+Y**, cima = +Z, origem na pelve. Referência: costa
 4. Use `BVHTree.FromObject(obj, depsgraph)` para raycast nas peças do ped.
 
 ## Orçamento
-Componente: High 2.000–5.000 tris (máximo 8.000), Med até 2.500, Low até 800; Diffuse 512 ou 1024, Normal 512. Detalhes em [optimization.md](optimization.md). Partes minúsculas (dentes de zíper, pregas) ficam só no normal map.
+Sem teto fixo: o limite é o equivalente vanilla da mesma classe, medido em vértices de GPU no CodeWalker; LODs Med ≈ 50% e Low ≈ 20%; Diffuse até 1024, Normal 512. Detalhes em [optimization.md](optimization.md). Partes minúsculas (dentes de zíper, pregas) ficam só no normal map.

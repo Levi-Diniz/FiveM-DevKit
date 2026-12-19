@@ -12,7 +12,7 @@ Leia **só** o arquivo do caso. Os scripts em `scripts/` já resolvem o fluxo: e
 |---|---|
 | Criar roupa, mochila, colete ou outro componente de ped | [references/ped-clothing.md](references/ped-clothing.md) |
 | Modelar, texturizar ou conferir geometria no Blender | [references/blender.md](references/blender.md) |
-| Orçamento (tris, LOD, textura, peso, colisão) e direção de arte: **leia antes de criar qualquer item** | [references/optimization.md](references/optimization.md) |
+| Orçamento por referência vanilla (vértices de GPU, LOD, textura, peso, colisão) e direção de arte: **leia antes de criar qualquer item** | [references/optimization.md](references/optimization.md) |
 | Algo falhou, ficou invisível ou estranho | [references/gotchas.md](references/gotchas.md) |
 | Prop estático, colisão, mapa, MLO | este arquivo, abaixo |
 | Animação própria (`.ycd`) | skill `fivem-custom-animation` |
@@ -43,9 +43,9 @@ Base: documentação oficial do Sollumz (docs.sollumz.org, versão 2.9). Itens m
 
 1. **Modelar** e aplicar transformações. Nomes de UV map e color attribute devem seguir o padrão do Sollumz, senão o modelo fica invisível ou com aviso.
 2. **Converter:** Sollumz Tools > Drawable > Create Drawable Objects > Convert to Drawable.
-3. **LODs:** Mesh Properties > Sollumz LODs (High, Medium, Low, Very Low; "Very High" só para YFT de veículo). LOD Tools > Decimate Step gera LOD automático. Atalho Shift+V abre o pie menu. LODs são obrigatórios, com as LOD distances preenchidas (o padrão 9998 nunca troca): metas em [optimization.md](references/optimization.md).
+3. **LODs:** Mesh Properties > Sollumz LODs (High, Medium, Low, Very Low; "Very High" só para YFT de veículo). LOD Tools > Decimate Step gera LOD automático. Atalho Shift+V abre o pie menu. LODs são obrigatórios, com as LOD distances preenchidas (o padrão 9998 nunca troca): regras em [optimization.md](references/optimization.md): Med ≈ 50% e Low ≈ 20%, sem decimate cego em peça fina.
 4. **Material:** Shader Tools > Create Shader Material. Escolha o shader pela necessidade (`normal_spec`, alpha...). Slots: `DiffuseSampler`, `BumpSampler` (color space **Non-Color**), `SpecSampler`. Só Principled BSDF é suportado na conversão.
-5. **Texturas:** `.dds` (PNG/BMP não funcionam), **potência de 2**, com mipmaps, DXT1 sem alpha, DXT5 com alpha. Diffuse 512 (máximo 1024), Normal e Specular 512; nunca 2K ou 4K. Use "Set all Materials Embedded" para embutir no ydr e evitar ytd separado.
+5. **Texturas:** `.dds` (PNG/BMP não funcionam), **potência de 2**, com mipmaps, DXT1 sem alpha, DXT5 com alpha. Diffuse até 1024, Normal e Specular 512; nunca 2K ou 4K no arquivo final (o bake pode ser 2048). Use "Set all Materials Embedded" para embutir no ydr e evitar ytd separado.
 6. **Vertex paint:** sem ele o prop fica preto ou brilhando. Verde para interior (MLO), vermelho para exterior.
 7. **Colisão:** use uma malha própria (box ou convex hull, menos de 50 tris), nunca a visual. Crie BoundComposite/BoundGeometryBVH e aplique o Flag Preset **"General (default)"** no BoundGeometryBVH; sem isso a colisão não funciona. Em ybn separado, o poly mesh precisa estar em coordenadas de mundo.
 8. **Exportar:** `bpy.ops.sollumz.export_assets`. O Sollumz 2.9 grava binário (NATIVE) direto, além de CWXML; escolha a geração (GEN8 = legacy, GEN9 = enhanced). Versões antigas só geram XML. Opções úteis: "Export with ytyp", "Limit to Selected". Objetos precisam estar **visíveis**.
@@ -90,12 +90,12 @@ Se o prop não carregar com `this_is_a_map`, declare o ytyp com `data_file 'DLC_
 | Prop preto ou brilhando | sem vertex paint | pintar (verde interior, vermelho exterior) |
 | Atravessa o prop | flag preset da colisão | "General (default)" no BVH |
 | Textura sem aparecer | PNG, não potência de 2, sem mipmap | converter para DDS correto |
-| Contagem de vértices maior que a do Blender | normal na exportação | comparar por faces, não vértices |
+| Contagem de vértices maior que a do Blender | vértice de GPU duplica em costura de UV e aresta dura | medir vértices de GPU no CodeWalker; reduzir costuras e usar arestas macias |
 
 ## Critério de pronto
 1. Export sem erro/aviso do Sollumz e arquivos convertidos em binário.
-2. Dentro do [orçamento](references/optimization.md): tris por LOD, 1 material, textura e peso por variante.
+2. Dentro do [orçamento](references/optimization.md): vértices de GPU no patamar da referência vanilla (medidos no CodeWalker), LODs, poucos materiais, textura e peso por variante.
 3. `stream/` com todos os arquivos e `fxmanifest` com `this_is_a_map`/`data_file` conforme o caso.
-4. Teste in-game rápido: `refresh` + `ensure`, ver o prop, colidir, olhar de longe (LOD) e de perto. Liste o que **não** foi verificado.
+4. Reimportar o exportado, renderizar e carregar no CodeWalker. Teste in-game rápido: `refresh` + `ensure`, ver o prop, colidir, olhar de longe (LOD) e de perto. Liste o que **não** foi verificado.
 
 > Antes de tratar um item **(convenção FiveM)** como certo, valide na documentação do FiveM (docs.fivem.net) para a versão em uso.
