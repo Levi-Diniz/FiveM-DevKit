@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.1](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.12.0...v1.12.1) (2026-12-19)
+
+
+### 📚 Documentation
+
+* **skills:** replace fixed 3D budgets with vanilla reference ([ff6423f](https://github.com/Levi-Diniz/FiveM-DevKit/commit/ff6423fbce5c6988e47b11cec0a50c7ee9d21c8f))
+
 ## [1.12.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.11.0...v1.12.0) (2026-12-19)
 
 
