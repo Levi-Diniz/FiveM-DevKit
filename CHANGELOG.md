@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.13.0](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.12.1...v1.13.0) (2026-12-24)
+
+
+### 🚀 Features
+
+* **skills:** model straps threaded through buckles ([f6136b0](https://github.com/Levi-Diniz/FiveM-DevKit/commit/f6136b0d038db6e8e67dfd19db67d10b518a3a51))
+
+
+### ♻️ Code Refactoring
+
+* **skills:** trim skills for Claude Opus 5.6 ([15dbb38](https://github.com/Levi-Diniz/FiveM-DevKit/commit/15dbb38c3f7ca65e8ef16ff7a60788707b6c26db))
+
 ## [1.12.1](https://github.com/Levi-Diniz/FiveM-DevKit/compare/v1.12.0...v1.12.1) (2026-12-19)
 
 
