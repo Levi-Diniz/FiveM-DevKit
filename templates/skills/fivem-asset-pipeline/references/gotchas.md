@@ -11,6 +11,7 @@
 | Textura embutida some sem erro | não é `.dds` (Sollumz só avisa) | carregar DDS |
 | Textura borrada/piscando ao longe | DDS sem mipmaps (Pillow não gera) | `dds.py` |
 | Relevo invertido | normal map do Blender é OpenGL | inverter o canal verde (`textures.py`) |
+| Fita atravessa ou flutua sobre a fivela | fita e ferragem posicionadas em separado | gerar as duas do mesmo trilho: `fitas.py` |
 | Bake fragmentado e sem resolução | `smart_project` com ângulo baixo | ângulo alto + `pack_islands` |
 | Não dá para reler o ymt binário pelo `MetaXml.GetXml` direto | precisa de entry e descompressão | `CreateResourceFileEntry` + `Decompress` + `YmtFile.Load`; `dlcName` volta como hash, é normal |
 | `Couldn't find resource` | resource novo | `refresh` antes de `ensure` |

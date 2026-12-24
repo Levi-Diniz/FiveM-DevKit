@@ -1,17 +1,18 @@
 ---
 name: fivem-asset-pipeline
-description: Pipeline for custom GTA V / FiveM 3D assets (props, static meshes, MLO interiors, collisions, maps, ped clothing and backpacks) using Blender with the Sollumz addon and CodeWalker, ending in a streamable resource (stream/ folder, fxmanifest, _manifest.ymf). Use when the user wants to create or model a 3D item, clothing piece or accessory (roupa, mochila, colete, capacete, acessório, modelo 3D, addon clothing, ped component, drawable), or mentions Sollumz, Blender, CodeWalker, YDR, YDD, YFT, YBN, YTYP, YMAP, YTD, MLO, custom props or maps, streaming assets, or an asset that is invisible, black, without collision or not loading in game.
+description: Pipeline for custom GTA V / FiveM 3D assets (props, static meshes, MLO interiors, collisions, maps, ped clothing and backpacks) using Blender with the Sollumz addon and CodeWalker, ending in a streamable resource (stream/ folder, fxmanifest, _manifest.ymf). Use when the user wants to create or model a 3D item, clothing piece or accessory (roupa, mochila, colete, capacete, acessório, fita, alça, fivela, modelo 3D a partir de imagem, addon clothing, ped component, drawable), or mentions Sollumz, Blender, CodeWalker, YDR, YDD, YFT, YBN, YTYP, YMAP, YTD, MLO, custom props or maps, streaming assets, or an asset that is invisible, black, without collision or not loading in game.
 ---
 
 # Pipeline de assets FiveM (Blender + Sollumz)
 
-## Comece aqui (economia de tokens)
+## Comece aqui
 Leia **só** o arquivo do caso. Os scripts em `scripts/` já resolvem o fluxo: execute-os, não os reescreva nem os leia inteiros (o cabeçalho de cada um documenta o uso).
 
 | Tarefa | Leia |
 |---|---|
 | Criar roupa, mochila, colete ou outro componente de ped | [references/ped-clothing.md](references/ped-clothing.md) |
-| Modelar, texturizar ou conferir geometria no Blender | [references/blender.md](references/blender.md) |
+| Modelar no Blender, a partir de imagem ou não; mostrar ao vivo; conferir geometria | [references/blender.md](references/blender.md) |
+| Fita, alça, fivela, argola, trava, regulador, engate | [references/fitas-e-ferragens.md](references/fitas-e-ferragens.md) |
 | Orçamento por referência vanilla (vértices de GPU, LOD, textura, peso, colisão) e direção de arte: **leia antes de criar qualquer item** | [references/optimization.md](references/optimization.md) |
 | Algo falhou, ficou invisível ou estranho | [references/gotchas.md](references/gotchas.md) |
 | Prop estático, colisão, mapa, MLO | este arquivo, abaixo |
@@ -25,6 +26,7 @@ Base: documentação oficial do Sollumz (docs.sollumz.org, versão 2.9). Itens m
 - Blender 4.0+ (4.2+ instala o Sollumz como extension via repo.sollumz.org; versões antigas usam o zip das releases do GitHub).
 - CodeWalker (versão mais recente): converte XML em binário, monta YMAP/_manifest.ymf.
 - Mantenha o Sollumz atualizado: a maioria dos erros de import/export vem de versão antiga.
+- Python fora do Blender: `pip install pillow numpy` (`textures.py`, `dds.py`, `medir_referencia.py`).
 
 ## Tipos de arquivo
 
@@ -96,6 +98,6 @@ Se o prop não carregar com `this_is_a_map`, declare o ytyp com `data_file 'DLC_
 1. Export sem erro/aviso do Sollumz e arquivos convertidos em binário.
 2. Dentro do [orçamento](references/optimization.md): vértices de GPU no patamar da referência vanilla (medidos no CodeWalker), LODs, poucos materiais, textura e peso por variante.
 3. `stream/` com todos os arquivos e `fxmanifest` com `this_is_a_map`/`data_file` conforme o caso.
-4. Reimportar o exportado, renderizar e carregar no CodeWalker. Teste in-game rápido: `refresh` + `ensure`, ver o prop, colidir, olhar de longe (LOD) e de perto. Liste o que **não** foi verificado.
+4. Reimportar o exportado, renderizar e carregar no CodeWalker, uma vez no fim: não repita checagem que já passou. Teste in-game rápido: `refresh` + `ensure`, ver o prop, colidir, olhar de longe (LOD) e de perto. Liste o que **não** foi verificado.
 
 > Antes de tratar um item **(convenção FiveM)** como certo, valide na documentação do FiveM (docs.fivem.net) para a versão em uso.

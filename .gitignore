@@ -50,3 +50,5 @@ yarn.lock
 .github/copilot-instructions/
 
 .content-collections
+# Python
+__pycache__/

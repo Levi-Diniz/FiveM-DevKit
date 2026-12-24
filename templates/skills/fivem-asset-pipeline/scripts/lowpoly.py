@@ -1,7 +1,8 @@
 """Join a high-poly collection into one decimated, UV-unwrapped game mesh named LP.
 
 blender -b high.blend --python lowpoly.py -- <out.blend> [--collection Name] [--tris 5000] [--tex-size 512] [--skip Prefix ...]
---tris      High LOD budget: 2000-5000, never above 8000 (references/optimization.md)
+--tris      High LOD budget: measure the vanilla part of the same component (references/optimization.md); 5000 is only a default
+--collection includes its child collections
 --tex-size  final diffuse size, sets the UV padding so mips do not bleed
 --skip      name prefixes of hidden or tiny parts that stay out of the game mesh (bake keeps their detail)
 """
@@ -21,7 +22,7 @@ parser.add_argument("--skip", nargs="*", default=[], help="name prefixes of tiny
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 parts = []
-for o in bpy.data.collections[args.collection].objects:
+for o in bpy.data.collections[args.collection].all_objects:
     if o.type != "MESH" or o.name.startswith(tuple(args.skip) or ("\0",)):
         continue
     copy = o.copy()
@@ -48,8 +49,6 @@ dec.use_collapse_triangulate = True
 bpy.ops.object.modifier_apply(modifier="dec")
 after = sum(len(p.vertices) - 2 for p in lp.data.polygons)
 print("TRIS", before, "->", after)
-if after > 8000:
-    print("WARN above the 8000 tris limit")
 while lp.material_slots:
     lp.active_material_index = 0
     bpy.ops.object.material_slot_remove()
