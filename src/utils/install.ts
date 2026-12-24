@@ -266,7 +266,7 @@ function buildClaudeBlock(cwd: string): string {
     hasToc
       ? "- **Rules**: `.claude/rules/` loads automatically. `toc.md` routes each task to the right skill and rule."
       : "- **Rules**: `.claude/rules/` loads automatically; NUI styling and FiveM security rules load when you touch matching files.",
-    "- **Skills**: `.claude/skills/` (FiveM NUI, frontend, backend, design...). Read the matching `SKILL.md` before working in that domain.",
+    "- **Skills**: `.claude/skills/` (FiveM NUI, 3D assets, animation, design...). Read the matching `SKILL.md` before working in that domain.",
     "- **FiveM first**: if the project has `fxmanifest.lua`, `__resource.lua` or a NUI `web/` folder, the `fivem-nui` skill and `fivem-nui-styling` rule take priority over generic frontend skills for any UI work, and `security-fivem` applies to every net event and database query.",
   ];
 

@@ -205,22 +205,6 @@ Covers:
 - Museum-quality execution
 - Multi-page design systems
 
-## Utility Scripts
-
-**Python automation for component installation and configuration generation.**
-
-### shadcn_add.py
-Add shadcn/ui components with dependency handling:
-```bash
-python scripts/shadcn_add.py button card dialog
-```
-
-### tailwind_config_gen.py
-Generate tailwind.config.js with custom theme:
-```bash
-python scripts/tailwind_config_gen.py --colors brand:blue --fonts display:Inter
-```
-
 ## Best Practices
 
 1. **Component Composition**: Build complex UIs from simple, composable primitives
@@ -248,10 +232,6 @@ python scripts/tailwind_config_gen.py --colors brand:blue --fonts display:Inter
 
 **Visual Design**
 - `references/canvas-design-system.md` - Design philosophy and canvas workflows
-
-**Automation**
-- `scripts/shadcn_add.py` - Component installation
-- `scripts/tailwind_config_gen.py` - Config generation
 
 ## Common Patterns
 

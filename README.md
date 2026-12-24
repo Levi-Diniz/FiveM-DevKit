@@ -70,7 +70,7 @@ fdk init --skills                          # Only install specific skills (like 
 
 The chosen targets are saved in `.fivemdevkit`, so `pull`, `add`, `remove` and `list` work on all of them without `-t`.
 
-**Per-target profiles:** `templates/manifest.json` can exclude templates per IDE under `profiles`. Claude Code uses a lean profile: generic commands (`/fix`, `/explain`, `/refactor`, `/test`, `/docs`, `/implement`, `/readme`, `/senior-review`), the `toc` rule and generic thinking skills are left out, since Claude handles those natively and loads rules/skills on its own. It keeps the FiveM rules and skills, personal conventions, the Second Brain, `/brain` and `/handoff`. Pass `--full` to `init` or `pull` to install everything anyway.
+**Per-target profiles:** `templates/manifest.json` can exclude templates per IDE under `profiles`. Claude Code uses a lean profile: generic commands (`/fix`, `/explain`, `/refactor`, `/test`, `/docs`, `/implement`, `/readme`, `/senior-review`), the `toc` rule and the generic skills (`backend-development`, `ui-styling`, `problem-solving`, `research`, `sequential-thinking`) are left out, since Claude handles those natively and loads rules/skills on its own. It keeps the FiveM rules and skills, personal conventions, the Second Brain, `/brain` and `/handoff`. Pass `--full` to `init` or `pull` to install everything anyway.
 
 #### Dual mode (Claude Code + AntiGravity at the same time)
 
@@ -495,7 +495,7 @@ your-project/
 | `ui-styling`           | shadcn/ui components, Tailwind CSS utilities, theming, accessibility, and canvas-based visual design |
 | `nui-reverse-engineering` | Rebuild a FiveM NUI from its built/minified bundle (Vue or React) into an editable React project, with extraction scripts for code, icons and data |
 | `nui-qa` | Verify a NUI (callbacks, screens, keys) with a fixed scope and time budget, prioritized by risk, instead of testing every button |
-| `fivem-asset-pipeline` | Custom GTA V/FiveM assets with Blender + Sollumz + CodeWalker: ped clothing and backpacks (ready-to-run scripts), static props, YDR/YBN/YTYP/YMAP/YTD and MLO |
+| `fivem-asset-pipeline` | Custom GTA V/FiveM assets with Blender + Sollumz + CodeWalker: ped clothing and backpacks (ready-to-run scripts), modeling from reference images, webbing straps threaded through real buckles and rings, static props, YDR/YBN/YTYP/YMAP/YTD and MLO |
 | `fivem-custom-animation` | Custom GTA V/FiveM animations (`.ycd`) posed by code in Blender and written in the format of the original game animations: walk cycles, idles, transitions, upper-body carry, with conversion and round-trip scripts |
 | `discord-changelog` | Short pt-BR changelog for Discord, one line per change with a type tag (NOVO, CORREÇÃO, AJUSTE...), copied to the clipboard |
 

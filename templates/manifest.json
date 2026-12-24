@@ -41,7 +41,7 @@
   ],
   "profiles": {
     "claude-code": {
-      "description": "Lean profile: Claude Code already handles generic tasks (fix, explain, refactor, tests, review) natively, and loads rules and skills on its own, so only FiveM knowledge, personal conventions and shared-workflow pieces are installed.",
+      "description": "Lean profile: Claude Code already handles generic tasks (fix, explain, refactor, tests, review) natively, already knows generic backend, Tailwind and shadcn/ui, and loads rules and skills on its own, so only FiveM knowledge, personal conventions and shared-workflow pieces are installed.",
       "exclude": {
         "commands": [
           "docs.md",
@@ -57,6 +57,8 @@
           "toc.md"
         ],
         "skills": [
+          "backend-development",
+          "ui-styling",
           "problem-solving",
           "research",
           "sequential-thinking"
